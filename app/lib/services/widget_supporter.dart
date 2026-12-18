@@ -13,6 +13,7 @@ class AppData{
   static const String logo = 'assets/icon/icon.png';
   static const String hiiImage = 'assets/images/hii.png';
   static const String homeImage = 'assets/images/home.png';
+  static const Duration fast = Duration(milliseconds: 200);
 
 }
 
