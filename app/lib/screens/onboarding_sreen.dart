@@ -14,7 +14,7 @@ class _OnboardingSreenState extends State<OnboardingSreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppData.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -44,19 +44,15 @@ class _OnboardingSreenState extends State<OnboardingSreen> {
                         ),
                       ),
                     ),
-                    const Positioned(
+                     Positioned(
                       left: 20,
                       bottom: 20,
                       child: Row(
                         children: [
-                          Text(
-                            "Recyclo",
-                            style: AppTextStyles.logo
-                          ),
-                          Text(
-                            "+",
-                            style:AppTextStyles.logoPlus
-                          ),
+                          Image.asset(AppData.logo,width: 30,height: 30,),
+                          const SizedBox(width: 8),
+                          Text("Recyclo", style: AppTextStyles.logo),
+                          Text("+", style: AppTextStyles.logoPlus),
                         ],
                       ),
                     ),
@@ -75,13 +71,13 @@ class _OnboardingSreenState extends State<OnboardingSreen> {
                         Text(
                           "Turn your waste into rewards",
                           textAlign: TextAlign.center,
-                          style: AppTextStyles.heading
+                          style: AppTextStyles.heading,
                         ),
                         SizedBox(height: 12),
                         Text(
                           "Request a pickup, get it verified, and earn points for every kg you recycle.",
                           textAlign: TextAlign.center,
-                          style: AppTextStyles.caption
+                          style: AppTextStyles.caption,
                         ),
                       ],
                     ),
@@ -89,9 +85,7 @@ class _OnboardingSreenState extends State<OnboardingSreen> {
                       onPressed: () {
                         Navigator.pushReplacement(
                           context,
-                          MaterialPageRoute(
-                            builder: (_) => const HomeScreen(),
-                          ),
+                          MaterialPageRoute(builder: (_) => const HomeScreen()),
                         );
                       },
                       style: ElevatedButton.styleFrom(
