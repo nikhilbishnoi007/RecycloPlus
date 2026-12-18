@@ -10,8 +10,9 @@ class AppData{
   static const Color textDark = Colors.black87;
   static const Color textLight = Colors.black54;
 
-  static const String landingImage = 'assets/images/landing.jpg';
   static const String logo = 'assets/icon/icon.png';
+  static const String hiiImage = 'assets/images/hii.png';
+  static const String homeImage = 'assets/images/home.png';
 
 }
 
@@ -24,6 +25,11 @@ class AppTextStyles {
     fontSize: 24,
     fontWeight: FontWeight.bold,
     height: 1.3,
+  );
+    static const TextStyle heading2 = TextStyle(
+    color: Colors.green,
+    fontSize: 24,
+    fontWeight: FontWeight.bold,
   );
 
   static const TextStyle subHeading = TextStyle(
