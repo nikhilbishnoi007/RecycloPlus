@@ -1,4 +1,4 @@
-import 'package:app/screens/home_screen.dart';
+import 'package:app/screens/onboarding_sreen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -13,7 +13,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Recyclo+',
-      home: const HomeScreen(),
+      home: const OnboardingSreen(),
     );
   }
 }
