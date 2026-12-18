@@ -1,4 +1,5 @@
-import 'package:app/screens/home_screen.dart';
+// import 'package:app/screens/home_screen.dart';
+import 'package:app/screens/login_screen.dart';
 import 'package:app/services/widget_supporter.dart';
 import 'package:flutter/material.dart';
 
@@ -85,7 +86,7 @@ class _OnboardingSreenState extends State<OnboardingSreen> {
                       onPressed: () {
                         Navigator.pushReplacement(
                           context,
-                          MaterialPageRoute(builder: (_) => const HomeScreen()),
+                          MaterialPageRoute(builder: (_) => const LoginScreen()),
                         );
                       },
                       style: ElevatedButton.styleFrom(

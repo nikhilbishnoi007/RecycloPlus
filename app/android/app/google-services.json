@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "821226950895",
+    "project_id": "recycloplus-25e8f",
+    "storage_bucket": "recycloplus-25e8f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:821226950895:android:cc489d7ccae2e0b8b94b1a",
+        "android_client_info": {
+          "package_name": "com.example.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqvkK-ZnMElziXD72XpGl4VPmdP2OtOM0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
