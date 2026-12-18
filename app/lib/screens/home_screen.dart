@@ -40,7 +40,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       padding: const EdgeInsets.all(2),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppData.textDark, width: 2),
+                        border: Border.all(
+                          color: AppData.textLight,
+                          width: 1.8,
+                        ),
                       ),
                       child: CircleAvatar(
                         backgroundColor: AppData.background,
@@ -60,13 +63,21 @@ class _HomeScreenState extends State<HomeScreen> {
                   fit: BoxFit.cover,
                 ),
               ),
+              SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8.0),
+                child: Text(
+                  "Categories",
+                  style: AppTextStyles.subHeading.copyWith(fontSize: 20),
+                ),
+              ),
               SizedBox(
                 height: 90,
                 child: ListView.separated(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  padding: EdgeInsets.zero,
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
-                 separatorBuilder: (_,_) => const SizedBox(width: 12),
+                  separatorBuilder: (_, _) => const SizedBox(width: 12),
                   itemCount: categories.length,
                   itemBuilder: (context, index) {
                     return GestureDetector(
@@ -74,9 +85,63 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: CategoryTile(
                         image: categories[index].image,
                         categoryName: categories[index].categoryName,
+                        isSelected: selectedIndex == index,
+                        onTap: () {},
                       ),
                     );
                   },
+                ),
+              ),
+              SizedBox(height: 10),
+              Text(
+                "Pending Request",
+                style: AppTextStyles.subHeading.copyWith(fontSize: 20),
+              ),
+              SizedBox(height: 10.0),
+              Container(
+                margin: EdgeInsets.only(left: 20.0, right: 20.0),
+                width: MediaQuery.of(context).size.width,
+                decoration: BoxDecoration(
+                  color: AppData.background,
+                  border: Border.all(color: AppData.textLight, width: 2.0),
+                  borderRadius: BorderRadius.circular(20.0),
+                ),
+                child: Column(
+                  children: [
+                    SizedBox(height: 10.0,),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.location_on,
+                          color: AppData.primary,
+                          size: 30,
+                        ),
+                        SizedBox(width: 10.0),
+                        Text("Main Market Rawatsar", style: AppTextStyles.body),
+                      ],
+                    ),
+                    Divider(),
+                    Image.asset(
+                      "assets/images/papper.jpg",
+                      height: 120,
+                      width: 120,
+                      fit: BoxFit.cover,
+                    ),
+                     Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.layers,
+                          color: AppData.primary,
+                          size: 30,
+                        ),
+                        SizedBox(width: 10.0),
+                        Text("2", style: AppTextStyles.body),
+                      ],
+                    ),
+                     SizedBox(height: 10.0),
+                  ],
                 ),
               ),
             ],
