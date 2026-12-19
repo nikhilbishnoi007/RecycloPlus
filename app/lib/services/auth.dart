@@ -1,3 +1,5 @@
+import 'package:app/services/database.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -12,6 +14,7 @@ class AuthException implements Exception {
 
 class AuthMethods {
   final FirebaseAuth _auth = FirebaseAuth.instance;
+  final DatabaseMethods _db=DatabaseMethods();
   Future<User?> signInWithGoogle() async {
     final clientId = dotenv.env['GOOGLE_CLIENT_ID'] ?? "";
     try {
@@ -22,8 +25,22 @@ class AuthMethods {
       final credential = GoogleAuthProvider.credential(
         idToken: googleauth.idToken,
       );
-      final res = await _auth.signInWithCredential(credential);
-      return res.user;
+      UserCredential res = await _auth.signInWithCredential(credential);
+      User? userDetail = res.user;
+      if (userDetail == null) {
+        throw const AuthException("Sign-in failed. Please try again.");
+      }
+      Map<String ,dynamic>userInfoMap={
+        "uid":userDetail.uid,
+        "name":userDetail.displayName,
+        "email":userDetail.email,
+        "image":userDetail.photoURL,
+        "points":0,
+        "createdAt": FieldValue.serverTimestamp(),
+
+      };
+      await _db.createUserIfNotExists(userDetail.uid, userInfoMap);
+      return userDetail;
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) return null;
       throw const AuthException("Google sign-in failed. Please try again.");
