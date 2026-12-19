@@ -1,9 +1,7 @@
 import 'package:app/screens/home_screen.dart';
+import 'package:app/services/auth.dart';
 import 'package:app/services/widget_supporter.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -13,8 +11,8 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final auth = FirebaseAuth.instance;
   bool isLoading = false;
+  final _authMethods = AuthMethods();
   void _showMessage(String message, {bool isError = false}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
@@ -30,32 +28,23 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _login(BuildContext context) async {
-    String clientId = dotenv.env['GOOGLE_CLIENT_ID'] ?? "";
+    setState(() {
+      isLoading = true;
+    });
     try {
-      GoogleSignIn signIn = GoogleSignIn.instance;
-      await signIn.initialize(serverClientId: clientId);
-      GoogleSignInAccount result = await signIn.authenticate();
-      GoogleSignInAuthentication googleauth = result.authentication;
-      final credential = GoogleAuthProvider.credential(
-        idToken: googleauth.idToken,
-      );
-      await auth.signInWithCredential(credential);
+      final user = await _authMethods.signInWithGoogle();
+      if (user == null) {
+        _showMessage("Sign-in cancelled", isError: true);
+        return;
+      }
       _showMessage("Logged in successfully");
-       await Future.delayed(const Duration(milliseconds: 800));
+      await Future.delayed(const Duration(milliseconds: 800));
       if (!context.mounted) return;
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => const HomeScreen()),
       );
-    } on GoogleSignInException catch (e) {
-      if (e.code == GoogleSignInExceptionCode.canceled) {
-        _showMessage("Sign-in cancelled", isError: true);
-      } else {
-        _showMessage("Google sign-in failed. Please try again.", isError: true);
-      }
-    }on FirebaseAuthException catch (e){
-      _showMessage(e.message ?? "Authentication failed", isError: true);
-    }catch (e) {
+    } catch (e) {
       _showMessage("Something went wrong. Please try again.", isError: true);
     } finally {
       if (mounted) setState(() => isLoading = false);
