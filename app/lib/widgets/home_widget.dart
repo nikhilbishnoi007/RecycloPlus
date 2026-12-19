@@ -19,7 +19,7 @@ class CategoryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      // onTap: onTap,
+      onTap: onTap,
       child: AnimatedContainer(
         duration: AppData.fast,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),

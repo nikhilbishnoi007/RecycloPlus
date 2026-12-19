@@ -3,7 +3,8 @@ import 'package:app/widgets/uploaditem_widget.dart';
 import 'package:flutter/material.dart';
 
 class UploadItemScreen extends StatefulWidget {
-  const UploadItemScreen({super.key});
+  final String category;
+  const UploadItemScreen({super.key,required  this.category});
 
   @override
   State<UploadItemScreen> createState() => _UploadItemScreenState();
@@ -56,7 +57,6 @@ class _UploadItemScreenState extends State<UploadItemScreen> {
             Expanded(
               child: Container(
                 width: double.infinity,
-                // padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: AppData.panel,
                   borderRadius: BorderRadius.only(

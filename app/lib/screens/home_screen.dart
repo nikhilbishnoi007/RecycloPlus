@@ -1,4 +1,5 @@
 import 'package:app/data/category_data.dart';
+import 'package:app/screens/uploaditem_screen.dart';
 import 'package:app/services/widget_supporter.dart';
 import 'package:app/widgets/home_widget.dart';
 import 'package:flutter/material.dart';
@@ -86,7 +87,17 @@ class _HomeScreenState extends State<HomeScreen> {
                         image: categories[index].image,
                         categoryName: categories[index].categoryName,
                         isSelected: selectedIndex == index,
-                        onTap: () {},
+                        onTap: () {
+                          setState(() => selectedIndex = index);
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => UploadItemScreen(
+                                category: categories[index].categoryName,
+                              ),
+                            ),
+                          );
+                        },
                       ),
                     );
                   },
@@ -108,7 +119,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 child: Column(
                   children: [
-                    SizedBox(height: 10.0,),
+                    SizedBox(height: 10.0),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -128,19 +139,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       width: 120,
                       fit: BoxFit.cover,
                     ),
-                     Row(
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          Icons.layers,
-                          color: AppData.primary,
-                          size: 30,
-                        ),
+                        Icon(Icons.layers, color: AppData.primary, size: 30),
                         SizedBox(width: 10.0),
                         Text("2", style: AppTextStyles.body),
                       ],
                     ),
-                     SizedBox(height: 10.0),
+                    SizedBox(height: 10.0),
                   ],
                 ),
               ),
