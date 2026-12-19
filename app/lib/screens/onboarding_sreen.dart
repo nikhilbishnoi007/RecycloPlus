@@ -1,6 +1,7 @@
-// import 'package:app/screens/home_screen.dart';
+import 'package:app/screens/home_screen.dart';
 import 'package:app/screens/login_screen.dart';
 import 'package:app/services/widget_supporter.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class OnboardingSreen extends StatefulWidget {
@@ -11,6 +12,7 @@ class OnboardingSreen extends StatefulWidget {
 }
 
 class _OnboardingSreenState extends State<OnboardingSreen> {
+  final auth=FirebaseAuth.instance;
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -86,7 +88,7 @@ class _OnboardingSreenState extends State<OnboardingSreen> {
                       onPressed: () {
                         Navigator.pushReplacement(
                           context,
-                          MaterialPageRoute(builder: (_) => const LoginScreen()),
+                          MaterialPageRoute(builder: (_) => auth.currentUser==null ?const LoginScreen():const HomeScreen()),
                         );
                       },
                       style: ElevatedButton.styleFrom(
