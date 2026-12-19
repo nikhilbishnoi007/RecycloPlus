@@ -9,6 +9,7 @@ class AppData{
   static const Color background = Colors.white;
   static const Color textDark = Colors.black87;
   static const Color textLight = Colors.black54;
+  static const Color panel = Color(0xFFF1F1F9);
 
   static const String logo = 'assets/icon/icon.png';
   static const String hiiImage = 'assets/images/hii.png';
