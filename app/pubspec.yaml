@@ -22,6 +22,7 @@ dependencies:
   cloud_firestore: ^7.3.0
   firebase_auth: ^7.2.0
   uuid: ^4.7.0
+  firebase_storage: ^14.2.0
 
 dev_dependencies:
   flutter_test:
