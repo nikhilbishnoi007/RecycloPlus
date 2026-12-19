@@ -1,5 +1,9 @@
+import 'package:app/screens/home_screen.dart';
 import 'package:app/services/widget_supporter.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -9,11 +13,53 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final auth = FirebaseAuth.instance;
   bool isLoading = false;
-  Future<void> _login() async {
-    setState(() => isLoading = true);
-    await Future.delayed(const Duration(seconds: 1));
-    if (mounted) setState(() => isLoading = false);
+  void _showMessage(String message, {bool isError = false}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          backgroundColor: isError ? Colors.red.shade700 : AppData.primary,
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 2),
+        ),
+      );
+  }
+
+  Future<void> _login(BuildContext context) async {
+    String clientId = dotenv.env['GOOGLE_CLIENT_ID'] ?? "";
+    try {
+      GoogleSignIn signIn = GoogleSignIn.instance;
+      await signIn.initialize(serverClientId: clientId);
+      GoogleSignInAccount result = await signIn.authenticate();
+      GoogleSignInAuthentication googleauth = result.authentication;
+      final credential = GoogleAuthProvider.credential(
+        idToken: googleauth.idToken,
+      );
+      await auth.signInWithCredential(credential);
+      _showMessage("Logged in successfully");
+       await Future.delayed(const Duration(milliseconds: 800));
+      if (!context.mounted) return;
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const HomeScreen()),
+      );
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        _showMessage("Sign-in cancelled", isError: true);
+      } else {
+        _showMessage("Google sign-in failed. Please try again.", isError: true);
+      }
+    }on FirebaseAuthException catch (e){
+      _showMessage(e.message ?? "Authentication failed", isError: true);
+    }catch (e) {
+      _showMessage("Something went wrong. Please try again.", isError: true);
+    } finally {
+      if (mounted) setState(() => isLoading = false);
+    }
   }
 
   @override
@@ -71,7 +117,9 @@ class _LoginScreenState extends State<LoginScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24.0),
                 child: ElevatedButton(
-                  onPressed: isLoading ? null : _login,
+                  onPressed: () {
+                    _login(context);
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
                     foregroundColor: Colors.black87,
@@ -106,7 +154,10 @@ class _LoginScreenState extends State<LoginScreen> {
                               fit: BoxFit.contain,
                             ),
                             SizedBox(width: 2),
-                            const Text("Continue With Google",style:TextStyle(fontSize: 17,height: 1)),
+                            const Text(
+                              "Continue With Google",
+                              style: TextStyle(fontSize: 17, height: 1),
+                            ),
                           ],
                         ),
                 ),
