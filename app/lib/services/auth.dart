@@ -1,0 +1,41 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+
+class AuthException implements Exception {
+  final String message;
+  const AuthException(this.message);
+
+  @override
+  String toString() => message;
+}
+
+class AuthMethods {
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  Future<User?> signInWithGoogle() async {
+    final clientId = dotenv.env['GOOGLE_CLIENT_ID'] ?? "";
+    try {
+      final signIn = GoogleSignIn.instance;
+      await signIn.initialize(serverClientId: clientId);
+      GoogleSignInAccount result = await signIn.authenticate();
+      GoogleSignInAuthentication googleauth = result.authentication;
+      final credential = GoogleAuthProvider.credential(
+        idToken: googleauth.idToken,
+      );
+      final res = await _auth.signInWithCredential(credential);
+      return res.user;
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) return null;
+      throw const AuthException("Google sign-in failed. Please try again.");
+    } on FirebaseAuthException catch (e) {
+      throw AuthException(e.message ?? "Authentication failed");
+    } catch (_) {
+      throw const AuthException("Something went wrong. Please try again.");
+    }
+  }
+
+  Future<void> signOut() async {
+    await GoogleSignIn.instance.signOut();
+    await _auth.signOut();
+  }
+}
