@@ -12,7 +12,7 @@ class OnboardingSreen extends StatefulWidget {
 }
 
 class _OnboardingSreenState extends State<OnboardingSreen> {
-  final auth=FirebaseAuth.instance;
+  final auth = FirebaseAuth.instance;
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -47,12 +47,12 @@ class _OnboardingSreenState extends State<OnboardingSreen> {
                         ),
                       ),
                     ),
-                     Positioned(
+                    Positioned(
                       left: 20,
                       bottom: 20,
                       child: Row(
                         children: [
-                          Image.asset(AppData.logo,width: 30,height: 30,),
+                          Image.asset(AppData.logo, width: 30, height: 30),
                           const SizedBox(width: 8),
                           Text("Recyclo", style: AppTextStyles.logo),
                           Text("+", style: AppTextStyles.logoPlus),
@@ -88,7 +88,11 @@ class _OnboardingSreenState extends State<OnboardingSreen> {
                       onPressed: () {
                         Navigator.pushReplacement(
                           context,
-                          MaterialPageRoute(builder: (_) => auth.currentUser==null ?const LoginScreen():const HomeScreen()),
+                          MaterialPageRoute(
+                            builder: (_) => auth.currentUser == null
+                                ? const LoginScreen()
+                                : const HomeScreen(),
+                          ),
                         );
                       },
                       style: ElevatedButton.styleFrom(
