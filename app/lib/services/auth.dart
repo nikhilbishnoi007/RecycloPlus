@@ -1,4 +1,5 @@
 import 'package:app/services/database.dart';
+import 'package:app/services/shared_prefrence.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -14,7 +15,7 @@ class AuthException implements Exception {
 
 class AuthMethods {
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  final DatabaseMethods _db=DatabaseMethods();
+  final DatabaseMethods _db = DatabaseMethods();
   Future<User?> signInWithGoogle() async {
     final clientId = dotenv.env['GOOGLE_CLIENT_ID'] ?? "";
     try {
@@ -30,16 +31,20 @@ class AuthMethods {
       if (userDetail == null) {
         throw const AuthException("Sign-in failed. Please try again.");
       }
-      Map<String ,dynamic>userInfoMap={
-        "uid":userDetail.uid,
-        "name":userDetail.displayName,
-        "email":userDetail.email,
-        "image":userDetail.photoURL,
-        "points":0,
+      Map<String, dynamic> userInfoMap = {
+        "uid": userDetail.uid,
+        "name": userDetail.displayName,
+        "email": userDetail.email,
+        "image": userDetail.photoURL,
+        "points": 0,
         "createdAt": FieldValue.serverTimestamp(),
-
       };
       await _db.createUserIfNotExists(userDetail.uid, userInfoMap);
+      final helper = SharedPrefrenceHelper();
+      await helper.saveUserId(userDetail.uid);
+      await helper.saveUserName(userDetail.displayName!);
+      await helper.saveUserEmail(userDetail.email!);
+      await helper.saveUserImage(userDetail.photoURL ?? "");
       return userDetail;
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) return null;
@@ -54,5 +59,6 @@ class AuthMethods {
   Future<void> signOut() async {
     await GoogleSignIn.instance.signOut();
     await _auth.signOut();
+    await SharedPrefrenceHelper().clear();
   }
 }
