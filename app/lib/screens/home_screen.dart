@@ -1,5 +1,6 @@
 import 'package:app/data/category_data.dart';
 import 'package:app/screens/uploaditem_screen.dart';
+import 'package:app/services/shared_prefrence.dart';
 import 'package:app/services/widget_supporter.dart';
 import 'package:app/widgets/home_widget.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +14,28 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int selectedIndex = 0;
+  String? myUsername, myImage, myId, myEmail;
+  Future<void> _getUserDetail() async {
+    final helper = SharedPrefrenceHelper();
+    final username = await helper.getUserName();
+    final userimage = await helper.getUserImage();
+    final email = await helper.getUserEmail();
+    final id = await helper.getUserId();
+    if (!mounted) return;
+    setState(() {
+      myUsername = username;
+      myImage = userimage;
+      myEmail = email;
+      myId = id;
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _getUserDetail();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,14 +49,8 @@ class _HomeScreenState extends State<HomeScreen> {
               Row(
                 spacing: 2,
                 children: [
-                  Image.asset(
-                    "assets/images/hii.png",
-                    width: 40.0,
-                    height: 40.0,
-                    fit: BoxFit.cover,
-                  ),
                   Text("Hello,", style: AppTextStyles.heading),
-                  Text("Nikhil", style: AppTextStyles.heading2),
+                  Text(myUsername ?? "User", style: AppTextStyles.heading2),
                   Spacer(),
                   Padding(
                     padding: const EdgeInsets.only(right: 8.0),
@@ -41,15 +58,17 @@ class _HomeScreenState extends State<HomeScreen> {
                       padding: const EdgeInsets.all(2),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        border: Border.all(
-                          color: AppData.textLight,
-                          width: 1.8,
-                        ),
                       ),
                       child: CircleAvatar(
                         backgroundColor: AppData.background,
                         radius: 20,
-                        child: Icon(Icons.person, color: AppData.textLight),
+                        backgroundImage:
+                            (myImage != null && myImage!.isNotEmpty)
+                            ? NetworkImage(myImage!)
+                            : null,
+                        child: (myImage == null || myImage!.isEmpty)
+                            ? Icon(Icons.person, color: AppData.textLight)
+                            : null,
                       ),
                     ),
                   ),
@@ -94,6 +113,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             MaterialPageRoute(
                               builder: (context) => UploadItemScreen(
                                 category: categories[index].categoryName,
+                                id: myId!,
                               ),
                             ),
                           );
