@@ -4,6 +4,7 @@ import 'package:app/services/shared_prefrence.dart';
 import 'package:app/services/widget_supporter.dart';
 import 'package:app/widgets/home_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:uuid/uuid.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -108,12 +109,15 @@ class _HomeScreenState extends State<HomeScreen> {
                         isSelected: selectedIndex == index,
                         onTap: () {
                           setState(() => selectedIndex = index);
+                              final itemId = Uuid().v4();
                           Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder: (context) => UploadItemScreen(
                                 category: categories[index].categoryName,
-                                id: myId!,
+                                itemid:itemId,
+                                userId: myId!,
+                                userName: myUsername!,
                               ),
                             ),
                           );
