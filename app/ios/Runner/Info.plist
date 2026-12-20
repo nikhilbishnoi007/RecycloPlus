@@ -27,6 +27,10 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
+	<key>NSCameraUsageDescription</key>
+	<string>Recyclo+ needs camera access to take photos of your waste.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Recyclo+ needs photo access to upload waste pictures.</string>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<false/>
