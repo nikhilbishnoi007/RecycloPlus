@@ -2,6 +2,15 @@ import 'package:app/services/widget_supporter.dart';
 import 'package:flutter/material.dart';
 
 class AppInputField extends StatelessWidget {
+  
+  final String label;
+  final String hint;
+  final IconData icon;
+  final int maxLines;
+  final TextInputType? keyboardType;
+  final TextEditingController? controller;
+  final String? Function(String?)? validator;
+
   const AppInputField({
     super.key,
     required this.label,
@@ -9,13 +18,10 @@ class AppInputField extends StatelessWidget {
     required this.icon,
     this.maxLines = 1,
     this.keyboardType,
+    this.controller,
+    this.validator,
   });
 
-  final String label;
-  final String hint;
-  final IconData icon;
-  final int maxLines;
-  final TextInputType? keyboardType;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +49,7 @@ class AppInputField extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: TextFormField(
+                  controller: controller,
                   maxLines: maxLines,
                   keyboardType: keyboardType,
                   style: const TextStyle(fontSize: 15, height: 1.4),
@@ -53,6 +60,7 @@ class AppInputField extends StatelessWidget {
                     hintText: hint,
                     hintStyle: const TextStyle(color: Colors.black38),
                   ),
+                validator: validator,
                 ),
               ),
             ],
