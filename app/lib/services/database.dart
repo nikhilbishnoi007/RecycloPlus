@@ -29,7 +29,7 @@ class DatabaseMethods {
     Map<String, dynamic> itemInfoMap,
     String itemId,
   ) async {
-    await db.collection("Requests").doc(itemId).set(itemInfoMap);
+    await db.collection("requests").doc(itemId).set(itemInfoMap);
   }
 
   Future<Map<String, dynamic>?> getUser(String uid) async {

@@ -89,7 +89,7 @@ class _UploadItemScreenState extends State<UploadItemScreen> {
   Future<void> _uploadRequest() async {
     setState(() => _isSubmitting = true);
     try {
-      final imageUrl=await UploadImage.uploadImage(slectedImage!);
+      final imageUrl = await UploadImage.uploadImage(slectedImage!);
       Map<String, dynamic> itemInfoMap = {
         "itemId": widget.itemid,
         "userId": widget.userId,
@@ -108,13 +108,12 @@ class _UploadItemScreenState extends State<UploadItemScreen> {
       );
       await DatabaseMethods().addAdminItems(itemInfoMap, widget.itemid);
       if (!mounted) return;
-      _addressController.clear();
-      _quantityController.clear();
-      setState(() {
-        slectedImage = null;
-      });
-    } catch (e) {
-      _showMessage("Something went wrong. Please try again.");
+      _showMessage("Request submitted successfully", isError: false);
+      Navigator.pop(context);
+    } catch (e, st) {
+      debugPrint("Upload error: $e");
+      debugPrint("$st");
+      _showMessage("Error: $e");
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }
@@ -274,14 +273,19 @@ class _UploadItemScreenState extends State<UploadItemScreen> {
                         width: double.infinity,
                         height: 54,
                         child: ElevatedButton(
-                          onPressed: () {
-                            if (slectedImage == null) {
-                              _showMessage("Please add a photo of the waste");
-                              return;
-                            }
-                            if (!_formKey.currentState!.validate()) return;
-                            _uploadRequest();
-                          },
+                          onPressed: _isSubmitting
+                              ? null
+                              : () {
+                                  if (slectedImage == null) {
+                                    _showMessage(
+                                      "Please add a photo of the waste",
+                                    );
+                                    return;
+                                  }
+                                  if (!_formKey.currentState!.validate())
+                                    return;
+                                  _uploadRequest();
+                                },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppData.primary,
                             foregroundColor: Colors.white,

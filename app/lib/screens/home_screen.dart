@@ -14,7 +14,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int selectedIndex = 0;
   String? myUsername, myImage, myId, myEmail;
   Future<void> _getUserDetail() async {
     final helper = SharedPrefrenceHelper();
@@ -101,14 +100,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   separatorBuilder: (_, _) => const SizedBox(width: 12),
                   itemCount: categories.length,
                   itemBuilder: (context, index) {
-                    return GestureDetector(
-                      onTap: () => setState(() => selectedIndex = index),
-                      child: CategoryTile(
+                    return CategoryTile(
                         image: categories[index].image,
                         categoryName: categories[index].categoryName,
-                        isSelected: selectedIndex == index,
                         onTap: () {
-                          setState(() => selectedIndex = index);
                               final itemId = Uuid().v4();
                           Navigator.push(
                             context,
@@ -122,7 +117,6 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           );
                         },
-                      ),
                     );
                   },
                 ),

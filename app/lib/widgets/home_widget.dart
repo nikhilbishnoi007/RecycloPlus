@@ -5,13 +5,11 @@ class CategoryTile extends StatelessWidget {
   final String image;
   final String categoryName;
   final VoidCallback onTap;
-  final bool isSelected;
   const CategoryTile({
     super.key,
     required this.image,
     required this.categoryName,
     required this.onTap,
-    this.isSelected = false,
   });
 
 
@@ -24,10 +22,10 @@ class CategoryTile extends StatelessWidget {
         duration: AppData.fast,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? AppData.primary : Colors.white,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? AppData.primary : Colors.black12,
+            color:  Colors.black12,
           ),
           boxShadow: [
             BoxShadow(
@@ -47,7 +45,7 @@ class CategoryTile extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: isSelected ? Colors.white : Colors.black87,
+                color:  Colors.black87,
               ),
             ),
           ],
