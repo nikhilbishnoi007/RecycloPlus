@@ -1,15 +1,25 @@
 import 'dart:io';
 
+import 'package:app/services/database.dart';
+import 'package:app/services/upload_image.dart';
 import 'package:app/services/widget_supporter.dart';
 import 'package:app/widgets/uploaditem_widget.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 class UploadItemScreen extends StatefulWidget {
   final String category;
-  final String id;
-  const UploadItemScreen({super.key, required this.category, required this.id});
+  final String itemid;
+  final String userName;
+  final String userId;
+  const UploadItemScreen({
+    super.key,
+    required this.category,
+    required this.itemid,
+    required this.userId,
+    required this.userName,
+  });
 
   @override
   State<UploadItemScreen> createState() => _UploadItemScreenState();
@@ -19,20 +29,10 @@ class _UploadItemScreenState extends State<UploadItemScreen> {
   final _formKey = GlobalKey<FormState>();
   final _addressController = TextEditingController();
   final _quantityController = TextEditingController();
+  bool _isSubmitting = false;
+
   File? slectedImage;
   void _pickImage(ImageSource source) async {
-    if (source == ImageSource.camera) {
-      final status = await Permission.camera.request();
-      if (status.isPermanentlyDenied) {
-        _showSettingsDialog();
-        return;
-      }
-      if (!status.isGranted) {
-        _showMessage("Camera permission is required");
-        return;
-      }
-    }
-
     XFile? xfile = await ImagePicker().pickImage(
       source: source,
       imageQuality: 70,
@@ -41,29 +41,6 @@ class _UploadItemScreenState extends State<UploadItemScreen> {
     if (xfile != null) {
       setState(() => slectedImage = File(xfile.path));
     }
-  }
-
-  void _showSettingsDialog() {
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: const Text("Permission needed"),
-        content: const Text("Please enable camera access from app settings."),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text("Cancel"),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              openAppSettings();
-            },
-            child: const Text("Open Settings"),
-          ),
-        ],
-      ),
-    );
   }
 
   void _showImageOptions() {
@@ -97,16 +74,50 @@ class _UploadItemScreenState extends State<UploadItemScreen> {
     );
   }
 
-  void _showMessage(String msg) {
+  void _showMessage(String msg, {bool isError = true}) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
           content: Text(msg),
-          backgroundColor: Colors.red.shade700,
+          backgroundColor: isError ? Colors.red.shade700 : AppData.primary,
           behavior: SnackBarBehavior.floating,
         ),
       );
+  }
+
+  Future<void> _uploadRequest() async {
+    setState(() => _isSubmitting = true);
+    try {
+      final imageUrl=await UploadImage.uploadImage(slectedImage!);
+      Map<String, dynamic> itemInfoMap = {
+        "itemId": widget.itemid,
+        "userId": widget.userId,
+        "userName": widget.userName,
+        "category": widget.category,
+        "Image": imageUrl,
+        "Address": _addressController.text,
+        "Quantity": double.parse(_quantityController.text.trim()),
+        "status": "pending",
+        "createdAt": FieldValue.serverTimestamp(),
+      };
+      await DatabaseMethods().addUserUploadItem(
+        widget.userId,
+        itemInfoMap,
+        widget.itemid,
+      );
+      await DatabaseMethods().addAdminItems(itemInfoMap, widget.itemid);
+      if (!mounted) return;
+      _addressController.clear();
+      _quantityController.clear();
+      setState(() {
+        slectedImage = null;
+      });
+    } catch (e) {
+      _showMessage("Something went wrong. Please try again.");
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
   }
 
   @override
@@ -269,7 +280,7 @@ class _UploadItemScreenState extends State<UploadItemScreen> {
                               return;
                             }
                             if (!_formKey.currentState!.validate()) return;
-                            // _uploadRequest();
+                            _uploadRequest();
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppData.primary,
@@ -283,7 +294,16 @@ class _UploadItemScreenState extends State<UploadItemScreen> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          child: const Text("Submit Request"),
+                          child: _isSubmitting
+                              ? SizedBox(
+                                  height: 22,
+                                  width: 22,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2.5,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : const Text("Submit Request"),
                         ),
                       ),
                     ],
