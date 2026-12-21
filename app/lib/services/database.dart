@@ -73,4 +73,20 @@ class DatabaseMethods {
     final points = data['points'];
     return points;
   }
+
+  Future<void> deleteUserData(String uid) async {
+    final items = await db
+        .collection("users")
+        .doc(uid)
+        .collection("items")
+        .get();
+
+    final batch = db.batch();
+    for (final doc in items.docs) {
+      batch.delete(doc.reference);
+      batch.delete(db.collection("requests").doc(doc.id));
+    }
+    batch.delete(db.collection("users").doc(uid));
+    await batch.commit();
+  }
 }

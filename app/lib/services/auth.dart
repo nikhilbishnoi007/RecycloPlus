@@ -61,4 +61,26 @@ class AuthMethods {
     await _auth.signOut();
     await SharedPrefrenceHelper().clear();
   }
+
+  Future<void> deleteAccount() async {
+    final user = _auth.currentUser;
+    if (user == null) throw const AuthException("No user logged in");
+    try {
+      final signIn = GoogleSignIn.instance;
+      await signIn.initialize(
+        serverClientId: dotenv.env['GOOGLE_CLIENT_ID'] ?? "",
+      );
+      final account = await signIn.authenticate();
+        final credential = GoogleAuthProvider.credential(
+      idToken: account.authentication.idToken,
+    );
+     await user.reauthenticateWithCredential(credential);
+       await _db.deleteUserData(user.uid);
+       await user.delete();
+       await signIn.signOut();
+       await SharedPrefrenceHelper().clear();
+    } catch (e) {
+      throw AuthException(e.toString());
+    }
+  }
 }
