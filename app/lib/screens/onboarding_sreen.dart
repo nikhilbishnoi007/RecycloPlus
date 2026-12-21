@@ -1,4 +1,4 @@
-import 'package:app/screens/home_screen.dart';
+import 'package:app/screens/bottom_nav.dart';
 import 'package:app/screens/login_screen.dart';
 import 'package:app/services/widget_supporter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -91,7 +91,7 @@ class _OnboardingSreenState extends State<OnboardingSreen> {
                           MaterialPageRoute(
                             builder: (_) => auth.currentUser == null
                                 ? const LoginScreen()
-                                : const HomeScreen(),
+                                : const BottomNav(),
                           ),
                         );
                       },
