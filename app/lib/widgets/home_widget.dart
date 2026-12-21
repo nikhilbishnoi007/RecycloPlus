@@ -65,6 +65,9 @@ class PendingRequestTile extends StatelessWidget {
         final docs = snapshot.data!.docs;
         if (docs.isEmpty) return const Text("No pending requests");
         return ListView.builder(
+          shrinkWrap: true,   
+          physics: const NeverScrollableScrollPhysics(), 
+          padding: EdgeInsets.zero,
           itemCount: docs.length,
           itemBuilder: (context, index) {
             final data = docs[index].data();
@@ -94,12 +97,16 @@ class PendingRequestTile extends StatelessWidget {
                     ],
                   ),
                   Divider(),
-                  Image.network(
-                    imageUrl,
-                    height: 120,
-                    width: 120,
-                    fit: BoxFit.cover,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: Image.network(
+                      imageUrl,
+                      height: 120,
+                      width: 120,
+                      fit: BoxFit.cover,
+                    ),
                   ),
+                  SizedBox(height: 10,),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
