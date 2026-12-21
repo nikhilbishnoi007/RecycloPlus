@@ -66,6 +66,18 @@ class DatabaseMethods {
         .snapshots();
   }
 
+  Stream<QuerySnapshot<Map<String, dynamic>>> getUserPendingRequest(
+    String uId,
+  ) {
+    return db
+        .collection("users")
+        .doc(uId)
+        .collection("items")
+        .where("status", isEqualTo: "pending")
+        .orderBy("createdAt", descending: true)
+        .snapshots();
+  }
+
   Future<int?> getUserPoints(String docId) async {
     DocumentSnapshot snapshot = await db.collection("users").doc(docId).get();
     if (!snapshot.exists) return null;
