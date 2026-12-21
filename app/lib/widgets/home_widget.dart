@@ -1,3 +1,4 @@
+import 'package:app/services/database.dart';
 import 'package:app/services/widget_supporter.dart';
 import 'package:flutter/material.dart';
 
@@ -12,8 +13,6 @@ class CategoryTile extends StatelessWidget {
     required this.onTap,
   });
 
-
-
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -24,9 +23,7 @@ class CategoryTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color:  Colors.black12,
-          ),
+          border: Border.all(color: Colors.black12),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.06),
@@ -45,12 +42,79 @@ class CategoryTile extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color:  Colors.black87,
+                color: Colors.black87,
               ),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class PendingRequestTile extends StatelessWidget {
+  final String uId;
+  const PendingRequestTile({super.key, required this.uId});
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder(
+      stream: DatabaseMethods().getUserPendingRequest(uId),
+      builder: (context, snapshot) {
+        if (snapshot.hasError) return const Text("Something went wrong");
+        if (!snapshot.hasData) return const CircularProgressIndicator();
+        final docs = snapshot.data!.docs;
+        if (docs.isEmpty) return const Text("No pending requests");
+        return ListView.builder(
+          itemCount: docs.length,
+          itemBuilder: (context, index) {
+            final data = docs[index].data();
+            final imageUrl = (data['imageUrl'] ?? data['Image'] ?? '')
+                .toString();
+            final address = (data['address'] ?? data['Address'] ?? '')
+                .toString();
+            final quantity = (data['quantity'] ?? data['Quantity'] ?? '')
+                .toString();
+            return Container(
+              margin: EdgeInsets.only(left: 20.0, right: 20.0),
+              width: MediaQuery.of(context).size.width,
+              decoration: BoxDecoration(
+                color: AppData.background,
+                border: Border.all(color: AppData.textLight, width: 2.0),
+                borderRadius: BorderRadius.circular(20.0),
+              ),
+              child: Column(
+                children: [
+                  SizedBox(height: 10.0),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.location_on, color: AppData.primary, size: 30),
+                      SizedBox(width: 10.0),
+                      Text(address, style: AppTextStyles.body),
+                    ],
+                  ),
+                  Divider(),
+                  Image.network(
+                    imageUrl,
+                    height: 120,
+                    width: 120,
+                    fit: BoxFit.cover,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.layers, color: AppData.primary, size: 30),
+                      SizedBox(width: 10.0),
+                      Text(quantity, style: AppTextStyles.body),
+                    ],
+                  ),
+                  SizedBox(height: 10.0),
+                ],
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }

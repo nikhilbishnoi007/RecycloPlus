@@ -125,48 +125,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: AppTextStyles.subHeading.copyWith(fontSize: 20),
               ),
               SizedBox(height: 10.0),
-              Container(
-                margin: EdgeInsets.only(left: 20.0, right: 20.0),
-                width: MediaQuery.of(context).size.width,
-                decoration: BoxDecoration(
-                  color: AppData.background,
-                  border: Border.all(color: AppData.textLight, width: 2.0),
-                  borderRadius: BorderRadius.circular(20.0),
-                ),
-                child: Column(
-                  children: [
-                    SizedBox(height: 10.0),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.location_on,
-                          color: AppData.primary,
-                          size: 30,
-                        ),
-                        SizedBox(width: 10.0),
-                        Text("Main Market Rawatsar", style: AppTextStyles.body),
-                      ],
-                    ),
-                    Divider(),
-                    Image.asset(
-                      "assets/images/papper.jpg",
-                      height: 120,
-                      width: 120,
-                      fit: BoxFit.cover,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.layers, color: AppData.primary, size: 30),
-                        SizedBox(width: 10.0),
-                        Text("2", style: AppTextStyles.body),
-                      ],
-                    ),
-                    SizedBox(height: 10.0),
-                  ],
-                ),
-              ),
+               PendingRequestTile(uId: myId!)
             ],
           ),
         ),
