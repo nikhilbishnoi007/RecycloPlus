@@ -102,7 +102,7 @@ class _AdminAprovalState extends State<AdminAproval> {
                   ),
                 ),
                 child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-                  stream: DatabaseMethods().getAllRequests(),
+                  stream: DatabaseMethods().getPendingRequests(),
                   builder: (context, snapshot) {
                     if (snapshot.hasError) {
                       return Center(child: Text("Error: ${snapshot.error}"));
