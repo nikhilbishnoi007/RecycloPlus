@@ -2,7 +2,7 @@ import 'package:app/services/widget_supporter.dart';
 import 'package:flutter/material.dart';
 
 class AppInputField extends StatelessWidget {
-  
+
   final String label;
   final String hint;
   final IconData icon;
