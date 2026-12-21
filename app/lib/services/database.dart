@@ -50,13 +50,27 @@ class DatabaseMethods {
       {"status": status},
       SetOptions(merge: true),
     );
+    if (status == 'approved') {
+      batch.update(db.collection("users").doc(userId), {
+        "points": FieldValue.increment(100),
+      });
+    }
     await batch.commit();
   }
 
-  Stream<QuerySnapshot<Map<String, dynamic>>> getAllRequests() {
+  Stream<QuerySnapshot<Map<String, dynamic>>> getPendingRequests() {
     return db
         .collection("requests")
+        .where("status", isEqualTo: "pending")
         .orderBy("createdAt", descending: true)
         .snapshots();
+  }
+
+  Future<int?> getUserPoints(String docId) async {
+    DocumentSnapshot snapshot = await db.collection("users").doc(docId).get();
+    if (!snapshot.exists) return null;
+    final data = snapshot.data() as Map<String, dynamic>;
+    final points = data['points'];
+    return points;
   }
 }
