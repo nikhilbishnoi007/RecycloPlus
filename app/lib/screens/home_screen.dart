@@ -56,9 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: const EdgeInsets.only(right: 8.0),
                     child: Container(
                       padding: const EdgeInsets.all(2),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                      ),
+                      decoration: BoxDecoration(shape: BoxShape.circle),
                       child: CircleAvatar(
                         backgroundColor: AppData.background,
                         radius: 20,
@@ -101,22 +99,22 @@ class _HomeScreenState extends State<HomeScreen> {
                   itemCount: categories.length,
                   itemBuilder: (context, index) {
                     return CategoryTile(
-                        image: categories[index].image,
-                        categoryName: categories[index].categoryName,
-                        onTap: () {
-                              final itemId = Uuid().v4();
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => UploadItemScreen(
-                                category: categories[index].categoryName,
-                                itemid:itemId,
-                                userId: myId!,
-                                userName: myUsername!,
-                              ),
+                      image: categories[index].image,
+                      categoryName: categories[index].categoryName,
+                      onTap: () {
+                        final itemId = Uuid().v4();
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => UploadItemScreen(
+                              category: categories[index].categoryName,
+                              itemid: itemId,
+                              userId: myId!,
+                              userName: myUsername!,
                             ),
-                          );
-                        },
+                          ),
+                        );
+                      },
                     );
                   },
                 ),
