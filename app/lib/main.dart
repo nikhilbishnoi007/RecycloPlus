@@ -1,5 +1,7 @@
+import 'package:app/providers/user_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'package:app/screens/onboarding_sreen.dart';
 import 'package:flutter/material.dart';
@@ -18,10 +20,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Recyclo+',
-      home: const OnboardingSreen(),
+    return ChangeNotifierProvider(
+      create: (context)=>UserProvider()..loadUser(),
+      child:MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Recyclo+',
+          home: const OnboardingSreen(),
+        )
     );
   }
 }

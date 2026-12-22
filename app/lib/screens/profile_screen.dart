@@ -1,9 +1,10 @@
+import 'package:app/providers/user_provider.dart';
 import 'package:app/screens/login_screen.dart';
 import 'package:app/services/auth.dart';
 import 'package:app/services/widget_supporter.dart';
 import 'package:app/widgets/profile_widget.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -109,10 +110,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final user = FirebaseAuth.instance.currentUser;
-    final name = user?.displayName ?? "User";
-    final email = user?.email ?? "";
-    final photo = user?.photoURL;
+    final user = context.watch<UserProvider>();
+    final name = user.name ?? "User";
+    final email = user.email ?? "";
+    final photo = user.image;
     return Scaffold(
       backgroundColor: AppData.background,
       body: SafeArea(

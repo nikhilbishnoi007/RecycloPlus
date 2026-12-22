@@ -1,9 +1,10 @@
 import 'package:app/data/category_data.dart';
+import 'package:app/providers/user_provider.dart';
 import 'package:app/screens/uploaditem_screen.dart';
-import 'package:app/services/shared_prefrence.dart';
 import 'package:app/services/widget_supporter.dart';
 import 'package:app/widgets/home_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -14,30 +15,16 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  String? myUsername, myImage, myId, myEmail;
-  Future<void> _getUserDetail() async {
-    final helper = SharedPrefrenceHelper();
-    final username = await helper.getUserName();
-    final userimage = await helper.getUserImage();
-    final email = await helper.getUserEmail();
-    final id = await helper.getUserId();
-    if (!mounted) return;
-    setState(() {
-      myUsername = username;
-      myImage = userimage;
-      myEmail = email;
-      myId = id;
-    });
-  }
+
 
   @override
   void initState() {
     super.initState();
-    _getUserDetail();
   }
 
   @override
   Widget build(BuildContext context) {
+    final user=context.watch<UserProvider>();
     return Scaffold(
       backgroundColor: AppData.background,
       body: SafeArea(
@@ -50,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 spacing: 2,
                 children: [
                   Text("Hello,", style: AppTextStyles.heading),
-                  Text(myUsername ?? "User", style: AppTextStyles.heading2),
+                  Text(user.name ?? "User", style: AppTextStyles.heading2),
                   Spacer(),
                   Padding(
                     padding: const EdgeInsets.only(right: 8.0),
@@ -61,10 +48,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         backgroundColor: AppData.background,
                         radius: 20,
                         backgroundImage:
-                            (myImage != null && myImage!.isNotEmpty)
-                            ? NetworkImage(myImage!)
+                            (user.image != null && user.image!.isNotEmpty)
+                            ? NetworkImage(user.image!)
                             : null,
-                        child: (myImage == null || myImage!.isEmpty)
+                        child: (user.image == null || user.image!.isEmpty)
                             ? Icon(Icons.person, color: AppData.textLight)
                             : null,
                       ),
@@ -109,8 +96,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             builder: (context) => UploadItemScreen(
                               category: categories[index].categoryName,
                               itemid: itemId,
-                              userId: myId!,
-                              userName: myUsername!,
+                              userId: user.id!,
+                              userName: user.name!,
                             ),
                           ),
                         );
@@ -125,7 +112,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: AppTextStyles.subHeading.copyWith(fontSize: 20),
               ),
               SizedBox(height: 10.0),
-               PendingRequestTile(uId: myId!)
+              user.id == null
+                  ? const Center(child: CircularProgressIndicator())
+                  : PendingRequestTile(uId: user.id!),
             ],
           ),
         ),
