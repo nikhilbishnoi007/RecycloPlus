@@ -66,7 +66,6 @@ class _AdminAprovalState extends State<AdminAproval> {
         ],
       ),
     );
-    controller.dispose();
     return result;
   }
 
