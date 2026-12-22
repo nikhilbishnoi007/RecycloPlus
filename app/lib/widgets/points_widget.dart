@@ -91,6 +91,7 @@ class HistoryTile extends StatelessWidget {
     final category = (data['category'] ?? 'Waste').toString();
     final quantity = (data['quantity'] ?? data['Quantity'] ?? '').toString();
     final points = (data['pointsEarned'] as num?)?.toInt() ?? 100;
+    final imageUrl = (data['imageUrl'] ?? data['Image'] ?? '').toString();
     String date = '';
     final createdAt = data['createdAt'];
     if (createdAt is Timestamp) {
@@ -110,7 +111,12 @@ class HistoryTile extends StatelessWidget {
           CircleAvatar(
             radius: 22,
             backgroundColor: AppData.primary.withValues(alpha: 0.12),
-            child: Icon(Icons.recycling_rounded, color: AppData.primary),
+            backgroundImage: imageUrl.isNotEmpty
+                ? NetworkImage(imageUrl)
+                : null,
+            child: imageUrl.isEmpty
+                ? Icon(Icons.recycling_rounded, color: AppData.primary)
+                : null,
           ),
           const SizedBox(width: 14),
           Expanded(
