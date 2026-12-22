@@ -99,6 +99,7 @@ class _UploadItemScreenState extends State<UploadItemScreen> {
         "Address": _addressController.text,
         "Quantity": double.parse(_quantityController.text.trim()),
         "status": "pending",
+        "pointsEarned":0,
         "createdAt": FieldValue.serverTimestamp(),
       };
       await DatabaseMethods().addUserUploadItem(
@@ -282,8 +283,9 @@ class _UploadItemScreenState extends State<UploadItemScreen> {
                                     );
                                     return;
                                   }
-                                  if (!_formKey.currentState!.validate())
+                                  if (!_formKey.currentState!.validate()) {
                                     return;
+                                  }
                                   _uploadRequest();
                                 },
                           style: ElevatedButton.styleFrom(
