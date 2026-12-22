@@ -1,5 +1,6 @@
 import 'package:app/services/database.dart';
 import 'package:app/services/shared_prefrence.dart';
+import 'package:app/services/widget_supporter.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -56,6 +57,11 @@ class AuthMethods {
     }
   }
 
+  bool get isAdmin {
+    final email = _auth.currentUser?.email?.toLowerCase();
+    return email != null && email == AppData.adminEmail.toLowerCase();
+  }
+
   Future<void> signOut() async {
     await GoogleSignIn.instance.signOut();
     await _auth.signOut();
@@ -71,14 +77,14 @@ class AuthMethods {
         serverClientId: dotenv.env['GOOGLE_CLIENT_ID'] ?? "",
       );
       final account = await signIn.authenticate();
-        final credential = GoogleAuthProvider.credential(
-      idToken: account.authentication.idToken,
-    );
-     await user.reauthenticateWithCredential(credential);
-       await _db.deleteUserData(user.uid);
-       await user.delete();
-       await signIn.signOut();
-       await SharedPrefrenceHelper().clear();
+      final credential = GoogleAuthProvider.credential(
+        idToken: account.authentication.idToken,
+      );
+      await user.reauthenticateWithCredential(credential);
+      await _db.deleteUserData(user.uid);
+      await user.delete();
+      await signIn.signOut();
+      await SharedPrefrenceHelper().clear();
     } catch (e) {
       throw AuthException(e.toString());
     }

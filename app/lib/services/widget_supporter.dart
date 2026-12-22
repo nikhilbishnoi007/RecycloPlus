@@ -15,6 +15,7 @@ class AppData{
   static const String hiiImage = 'assets/images/hii.png';
   static const String homeImage = 'assets/images/home.png';
   static const Duration fast = Duration(milliseconds: 200);
+  static const String adminEmail = "bishnoinikhil35@gmail.com"; 
 
 }
 

@@ -1,4 +1,5 @@
 import 'package:app/screens/bottom_nav.dart';
+import 'package:app/screens/role_screen.dart';
 import 'package:app/services/auth.dart';
 import 'package:app/services/widget_supporter.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +43,10 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!context.mounted) return;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const BottomNav()),
+        MaterialPageRoute(
+          builder: (context) =>
+              _authMethods.isAdmin ? RoleScreen() : BottomNav(),
+        ),
       );
     } catch (e) {
       _showMessage("Something went wrong. Please try again.", isError: true);

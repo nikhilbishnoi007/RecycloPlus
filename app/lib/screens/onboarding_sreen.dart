@@ -1,5 +1,7 @@
 import 'package:app/screens/bottom_nav.dart';
 import 'package:app/screens/login_screen.dart';
+import 'package:app/screens/role_screen.dart';
+import 'package:app/services/auth.dart';
 import 'package:app/services/widget_supporter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +15,7 @@ class OnboardingSreen extends StatefulWidget {
 
 class _OnboardingSreenState extends State<OnboardingSreen> {
   final auth = FirebaseAuth.instance;
+  final authMethods = AuthMethods();
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -91,7 +94,9 @@ class _OnboardingSreenState extends State<OnboardingSreen> {
                           MaterialPageRoute(
                             builder: (_) => auth.currentUser == null
                                 ? const LoginScreen()
-                                : const BottomNav(),
+                                : authMethods.isAdmin
+                                ? RoleScreen()
+                                : BottomNav(),
                           ),
                         );
                       },
