@@ -78,12 +78,12 @@ class DatabaseMethods {
         .snapshots();
   }
 
-  Future<int?> getUserPoints(String docId) async {
-    DocumentSnapshot snapshot = await db.collection("users").doc(docId).get();
-    if (!snapshot.exists) return null;
-    final data = snapshot.data() as Map<String, dynamic>;
-    final points = data['points'];
-    return points;
+  Stream<int> userPointsStream(String uId)  {
+    return db.collection("users").doc(uId).snapshots().map((snap){
+      final points=snap.data()?['points'];
+      if (points is num) return points.toInt();
+      return int.tryParse(points?.toString()??'')?? 0;
+    });
   }
 
   Future<void> deleteUserData(String uid) async {
