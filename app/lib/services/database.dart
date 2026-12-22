@@ -42,17 +42,20 @@ class DatabaseMethods {
     required String itemId,
     required String userId,
     required String status,
+    required int pts
   }) async {
     final batch = db.batch();
     batch.update(db.collection("requests").doc(itemId), {"status": status});
     batch.set(
       db.collection("users").doc(userId).collection("items").doc(itemId),
-      {"status": status},
+      {"status": status,
+        if (status == 'approved') "pointsEarned": pts,
+      },
       SetOptions(merge: true),
     );
     if (status == 'approved') {
       batch.update(db.collection("users").doc(userId), {
-        "points": FieldValue.increment(100),
+        "points": FieldValue.increment(pts),
       });
     }
     await batch.commit();
@@ -85,6 +88,15 @@ class DatabaseMethods {
       return int.tryParse(points?.toString()??'')?? 0;
     });
   }
+  Stream<QuerySnapshot<Map<String, dynamic>>> getPointsHistory(String uid) {
+  return db
+      .collection("users")
+      .doc(uid)
+      .collection("items")
+      .where("status", isEqualTo: "approved")
+      .orderBy("createdAt", descending: true)
+      .snapshots();
+}
 
   Future<void> deleteUserData(String uid) async {
     final items = await db
