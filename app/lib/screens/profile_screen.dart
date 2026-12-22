@@ -1,5 +1,6 @@
 import 'package:app/providers/user_provider.dart';
 import 'package:app/screens/login_screen.dart';
+import 'package:app/screens/role_screen.dart';
 import 'package:app/services/auth.dart';
 import 'package:app/services/widget_supporter.dart';
 import 'package:app/widgets/profile_widget.dart';
@@ -127,24 +128,42 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 28),
                   Container(
                     padding: const EdgeInsets.all(3),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                    ),
+                    decoration: BoxDecoration(shape: BoxShape.circle),
                     child: CircleAvatar(
                       radius: 52,
                       backgroundColor: AppData.panel,
-                      backgroundImage:
-                          (photo != null && photo.isNotEmpty) ? NetworkImage(photo) : null,
+                      backgroundImage: (photo != null && photo.isNotEmpty)
+                          ? NetworkImage(photo)
+                          : null,
                       child: (photo == null || photo.isEmpty)
-                          ? Icon(Icons.person, size: 52, color: AppData.textLight)
+                          ? Icon(
+                              Icons.person,
+                              size: 52,
+                              color: AppData.textLight,
+                            )
                           : null,
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Text(name, style: AppTextStyles.heading.copyWith(fontSize: 22)),
+                  Text(
+                    name,
+                    style: AppTextStyles.heading.copyWith(fontSize: 22),
+                  ),
                   const SizedBox(height: 4),
                   Text(email, style: AppTextStyles.body),
                   const SizedBox(height: 32),
+                  if (_auth.isAdmin) ...[
+                    ActionTile(
+                      icon: Icons.swap_horiz_rounded,
+                      title: "Switch role",
+                      onTap: () => Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(builder: (context) => const RoleScreen()),
+                        (route) => false,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
                   ActionTile(
                     icon: Icons.logout_rounded,
                     title: "Logout",
@@ -173,4 +192,3 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 }
-
