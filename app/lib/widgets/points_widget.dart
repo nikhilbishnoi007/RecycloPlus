@@ -2,7 +2,8 @@ import 'package:app/services/widget_supporter.dart';
 import 'package:flutter/material.dart';
 
 class PointCard extends StatelessWidget {
-  const PointCard({super.key});
+  final int points;
+  const PointCard({super.key,required this.points });
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -32,8 +33,8 @@ class PointCard extends StatelessWidget {
             style: TextStyle(color: Colors.white70, fontSize: 15),
           ),
           SizedBox(height: 4),
-          const Text(
-            "100",
+           Text(
+            "$points",
             style: TextStyle(
               color: Colors.white,
               fontSize: 26,
