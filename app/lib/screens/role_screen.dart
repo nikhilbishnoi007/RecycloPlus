@@ -1,7 +1,7 @@
 import 'package:app/admin/admin_aproval.dart';
 import 'package:app/screens/bottom_nav.dart';
 import 'package:app/services/auth.dart';
-import 'package:app/services/role_widget.dart';
+import 'package:app/widgets/role_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:app/services/widget_supporter.dart';
 
